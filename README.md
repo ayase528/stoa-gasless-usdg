@@ -46,15 +46,20 @@ balances before broadcasting.
 - Service: **Stoa trade brief (example)**, id `ed1bd215`, 0.01 USDG/call,
   endpoint `https://stoadex.com/api/v1/services/example/brief`
 - Payment: **0.01 USDG** via EIP-3009 `transferWithAuthorization`
-- Payment tx: [`0xfc98d341614370a781bbf5d86ecee005c66a093f7c42c684b43e1af74cb8c5e7`](https://robinhoodchain.blockscout.com/tx/0xfc98d341614370a781bbf5d86ecee005c66a093f7c42c684b43e1af74cb8c5e7)
-  (block 128571610, status success, gas 85,395 @ 20,068,000 wei = 0.00000171370686 ETH)
+- Payment tx: [`0x602b934ba9c539101a29aed1a7eb4d8c99507df1402e0d41b169fef76b2571aa`](https://robinhoodchain.blockscout.com/tx/0x602b934ba9c539101a29aed1a7eb4d8c99507df1402e0d41b169fef76b2571aa)
+  (block 128576462, status success, gas 85,395 @ 20,092,000 wei = 0.00000171575634 ETH)
 - Payer: `0xC8F20E067fba64Df62Fcc3E76C9f472d6A5a551E`
 - Seller wallet paid: `0x198c5C93259BEacd55862B8bEA0474a78441f995`
 - Stoa verify: `paid: true`, method `eip3009`, amount `0.01`
 - Service answer: HTTP 200 — a real trade brief for USDG
-  (safety check verdict `ok`, buy/sell OK, 0% tax, round-trip −0.05%)
+  (safety check verdict `ok`, buy/sell OK, 0% tax, round-trip −0.04%)
 - After the call, verify with `consume=1` answers `used: true, accept: false`
   — one payment bought exactly one call.
+
+An earlier identical payment (tx `0xfc98d341…`, block 128571610) was made
+before entering the bounty on Nomad, so Nomad's check refused it at
+submit — the payment above was repeated after entering, and is the one
+handed in.
 
 ## Note
 
