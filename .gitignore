@@ -1,0 +1,5 @@
+node_modules/
+agent-eoa.json
+*.json
+!package.json
+evidence/
